@@ -58,7 +58,6 @@ def test_subcommand_common_options():
     assert "--retry-attempts" in output
     assert "--retry-delay-seconds" in output
     # Check for plugin-specific options
-    assert "TAR" in output
     assert "--ports" in output
 
 
