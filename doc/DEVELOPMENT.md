@@ -60,6 +60,7 @@ Create `src/kuma_scout/plugins/my_check.py`:
 
 ```python
 """My custom monitoring plugin."""
+
 from pydantic import Field
 from kuma_scout.core.models import CheckResult
 from kuma_scout.plugins.base import CheckConfig, Plugin, execute_with_timing
@@ -135,6 +136,7 @@ Create `tests/plugins/test_my_check.py`:
 
 ```python
 """Tests for my_check plugin."""
+
 from kuma_scout.plugins.my_check import MyCheckPlugin, MyCheckConfig
 
 
