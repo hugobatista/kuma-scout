@@ -170,7 +170,7 @@ kuma-scout run --help                  # Show run command options
 
 ## Requirements
 
-- Python 3.10+
+- Python 3.11+
 - nmap (for port scanning)
 - Kopia (for backup monitoring)
 - ZFS tools (for storage monitoring)
