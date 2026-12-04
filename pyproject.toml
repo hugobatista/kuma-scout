@@ -61,7 +61,7 @@ Issues = "https://go.hugobatista.com/gh/kuma-scout/issues"
 kuma-scout = "kuma_scout.cli.app:cli"
 
 [tool.uv]
-exclude-newer = "30 days"
+exclude-newer = "5 days"
 required-version = ">=0.11.18"
 
 [[tool.uv.index]]
