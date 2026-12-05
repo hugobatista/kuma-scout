@@ -2,7 +2,6 @@
 
 import threading
 import time
-from typing import Optional
 
 from kuma_scout.core.uptime_kuma import send_push
 
@@ -35,7 +34,7 @@ class HeartbeatService:
         self.interval = interval
         self.check_name = check_name
         self.stop_event = threading.Event()
-        self.thread: Optional[threading.Thread] = None
+        self.thread: threading.Thread | None = None
 
     def start(self) -> None:
         """Start the heartbeat thread.

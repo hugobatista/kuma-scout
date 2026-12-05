@@ -6,7 +6,6 @@ Executes shell commands and reports results to Uptime Kuma.
 
 import re
 import shlex
-from typing import Optional
 
 from pydantic import Field
 
@@ -24,10 +23,10 @@ class CmdCheckConfig(CheckConfig):
     expect_exit_code: int = Field(
         default=0, description="Expected exit code for success"
     )
-    success_pattern: Optional[str] = Field(
+    success_pattern: str | None = Field(
         default=None, description="Regex pattern that indicates success"
     )
-    failure_pattern: Optional[str] = Field(
+    failure_pattern: str | None = Field(
         default=None, description="Regex pattern that indicates failure"
     )
     sanitize_output: bool = Field(

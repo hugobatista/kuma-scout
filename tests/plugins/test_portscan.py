@@ -40,9 +40,10 @@ class TestPortscanExecution:
 
     def test_successful_scan(self, plugin, config):
         """Test successful port scan."""
-        with patch.object(plugin, "run_command") as mock_run, patch.object(
-            plugin, "_parse_nmap_xml"
-        ) as mock_parse:
+        with (
+            patch.object(plugin, "run_command") as mock_run,
+            patch.object(plugin, "_parse_nmap_xml") as mock_parse,
+        ):
             mock_run.return_value = (True, "", "", 0)
             mock_parse.return_value = ["192.168.1.10:22,80"]
 
@@ -53,9 +54,10 @@ class TestPortscanExecution:
 
     def test_scan_with_closed_ports(self, plugin, config):
         """Test scan with some closed ports."""
-        with patch.object(plugin, "run_command") as mock_run, patch.object(
-            plugin, "_parse_nmap_xml"
-        ) as mock_parse:
+        with (
+            patch.object(plugin, "run_command") as mock_run,
+            patch.object(plugin, "_parse_nmap_xml") as mock_parse,
+        ):
             mock_run.return_value = (True, "", "", 0)
             mock_parse.return_value = ["192.168.1.10:22"]
 
@@ -76,9 +78,10 @@ class TestPortscanExecution:
 
     def test_no_open_ports(self, plugin, config):
         """Test scan with no open ports."""
-        with patch.object(plugin, "run_command") as mock_run, patch.object(
-            plugin, "_parse_nmap_xml"
-        ) as mock_parse:
+        with (
+            patch.object(plugin, "run_command") as mock_run,
+            patch.object(plugin, "_parse_nmap_xml") as mock_parse,
+        ):
             mock_run.return_value = (True, "", "", 0)
             mock_parse.return_value = []
 
@@ -152,13 +155,14 @@ class TestPortscanMethods:
         mock_host = Mock()
         mock_root.findall.return_value = [mock_host]
 
-        with patch.object(
-            plugin, "_extract_ip", return_value="192.168.1.10"
-        ), patch.object(
-            plugin, "_extract_hostname", return_value="test.example.com"
-        ), patch.object(
-            plugin, "_extract_open_ports", return_value=["22/tcp", "80/tcp"]
-        ), patch("xml.etree.ElementTree.parse") as mock_parse:
+        with (
+            patch.object(plugin, "_extract_ip", return_value="192.168.1.10"),
+            patch.object(plugin, "_extract_hostname", return_value="test.example.com"),
+            patch.object(
+                plugin, "_extract_open_ports", return_value=["22/tcp", "80/tcp"]
+            ),
+            patch("xml.etree.ElementTree.parse") as mock_parse,
+        ):
             mock_tree = Mock()
             mock_tree.getroot.return_value = mock_root
             mock_parse.return_value = mock_tree
@@ -242,9 +246,11 @@ class TestPortscanMethods:
         """Test successful cleanup."""
         mock_exists.return_value = True
 
-        with patch.object(plugin, "run_command") as mock_run, patch.object(
-            plugin, "_parse_nmap_xml"
-        ) as mock_parse, patch.object(plugin, "_create_nmap_xml_file") as mock_create:
+        with (
+            patch.object(plugin, "run_command") as mock_run,
+            patch.object(plugin, "_parse_nmap_xml") as mock_parse,
+            patch.object(plugin, "_create_nmap_xml_file") as mock_create,
+        ):
             mock_create.return_value = "/tmp/test.xml"
             mock_run.return_value = (True, "", "", 0)
             mock_parse.return_value = []
@@ -261,9 +267,11 @@ class TestPortscanMethods:
         """Test cleanup failure."""
         mock_exists.return_value = True
 
-        with patch.object(plugin, "run_command") as mock_run, patch.object(
-            plugin, "_parse_nmap_xml"
-        ) as mock_parse, patch.object(plugin, "_create_nmap_xml_file") as mock_create:
+        with (
+            patch.object(plugin, "run_command") as mock_run,
+            patch.object(plugin, "_parse_nmap_xml") as mock_parse,
+            patch.object(plugin, "_create_nmap_xml_file") as mock_create,
+        ):
             mock_create.return_value = "/tmp/test.xml"
             mock_run.return_value = (True, "", "", 0)
             mock_parse.return_value = []

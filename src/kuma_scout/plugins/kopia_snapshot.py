@@ -7,7 +7,6 @@ Checks Kopia snapshot freshness and reports results to Uptime Kuma.
 import json
 import re
 from datetime import datetime
-from typing import Optional
 
 from pydantic import Field
 
@@ -130,8 +129,8 @@ class KopiaSnapshotPlugin(Plugin):
             raise ValueError(f"Invalid snapshot path format: {path}")
 
     def _get_snapshot_info(
-        self, snapshot_path: str, timeout: Optional[int] = None
-    ) -> Optional[float]:
+        self, snapshot_path: str, timeout: int | None = None
+    ) -> float | None:
         """Get snapshot information for a path."""
         cmd = [
             "kopia",

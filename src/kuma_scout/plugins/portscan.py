@@ -7,7 +7,6 @@ Scans TCP ports on target IP ranges and reports results to Uptime Kuma.
 import os
 import tempfile
 import xml.etree.ElementTree as ET
-from typing import List, Optional
 
 from pydantic import Field
 
@@ -19,14 +18,14 @@ from kuma_scout.plugins.base import CheckConfig, Plugin, execute_with_timing
 class PortscanConfig(CheckConfig):
     """Configuration for portscan plugin."""
 
-    targets: List[str] = Field(description="IP ranges to scan")
+    targets: list[str] = Field(description="IP ranges to scan")
     ports: str = Field(default="1-1000", description="Ports to scan (nmap format)")
     timeout: int = Field(default=3600, ge=1, description="Scan timeout in seconds")
-    exclude: List[str] = Field(
+    exclude: list[str] = Field(
         default_factory=list, description="Hosts to exclude (can be repeated)"
     )
     timing: str = Field(default="T3", description="Nmap timing template")
-    arguments: List[str] = Field(
+    arguments: list[str] = Field(
         default_factory=list, description="Additional nmap arguments"
     )
     keep_xml: bool = Field(default=False, description="Keep XML output file")
@@ -119,7 +118,7 @@ class PortscanPlugin(Plugin):
                         echo=False,
                     )
 
-    def _build_nmap_command(self, config: PortscanConfig) -> List[str]:
+    def _build_nmap_command(self, config: PortscanConfig) -> list[str]:
         """Build the nmap command."""
         cmd = [
             "nmap",
@@ -144,7 +143,7 @@ class PortscanPlugin(Plugin):
         os.close(fd)
         return path
 
-    def _parse_nmap_xml(self, xml_file: str) -> List[str]:
+    def _parse_nmap_xml(self, xml_file: str) -> list[str]:
         """Parse nmap XML output and extract hosts with open ports."""
         hosts_with_ports = []
 
@@ -168,13 +167,13 @@ class PortscanPlugin(Plugin):
 
         return hosts_with_ports
 
-    def _extract_ip(self, host) -> Optional[str]:
+    def _extract_ip(self, host) -> str | None:
         """Extract IP address from host element."""
         for addr in host.findall(".//address[@addrtype='ipv4']"):
             return addr.get("addr")
         return None
 
-    def _extract_hostname(self, host) -> Optional[str]:
+    def _extract_hostname(self, host) -> str | None:
         """Extract hostname from host element."""
         for h in host.findall(".//hostname[@type='PTR']"):
             hostname = h.get("name")
@@ -182,7 +181,7 @@ class PortscanPlugin(Plugin):
                 return hostname
         return None
 
-    def _extract_open_ports(self, host) -> List[str]:
+    def _extract_open_ports(self, host) -> list[str]:
         """Extract open ports from host element."""
         open_ports = []
         for port in host.findall(".//port[@protocol='tcp']"):

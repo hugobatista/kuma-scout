@@ -11,7 +11,7 @@ import time
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import asdict, dataclass
-from typing import Any, Dict, Optional
+from typing import Any
 
 
 @dataclass
@@ -30,10 +30,10 @@ class ExecutionContext:
 
     check_name: str
     plugin_type: str
-    config_snapshot: Dict[str, Any]
+    config_snapshot: dict[str, Any]
     start_time: float
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Convert context to dictionary."""
         return asdict(self)
 
@@ -44,12 +44,12 @@ class ExecutionContext:
 
 
 # Module-level ContextVar to store execution context
-_execution_context: ContextVar[Optional[ExecutionContext]] = ContextVar(
+_execution_context: ContextVar[ExecutionContext | None] = ContextVar(
     "execution_context", default=None
 )
 
 
-def get_execution_context() -> Optional[ExecutionContext]:
+def get_execution_context() -> ExecutionContext | None:
     """Get the current execution context, if any.
 
     Returns:
@@ -76,7 +76,7 @@ def clear_execution_context() -> None:
 def execution_context_manager(
     check_name: str,
     plugin_type: str,
-    config_snapshot: Optional[Dict[str, Any]] = None,
+    config_snapshot: dict[str, Any] | None = None,
 ):
     """Context manager for setting and clearing execution context.
 

@@ -1,6 +1,5 @@
 """Tests for CLI generator critical methods."""
 
-from typing import Dict, List
 from unittest.mock import Mock, patch
 
 import pytest
@@ -195,11 +194,10 @@ class TestExecuteSingleCheck:
         plugins = {"cmdcheck": mock_plugin_class}
         check_config = {"name": "test-check", "command": "echo test"}
 
-        with patch.object(
-            generator, "_create_plugin_config"
-        ) as mock_create_config, patch.object(
-            generator, "_execute_check_with_reporting"
-        ) as mock_execute:
+        with (
+            patch.object(generator, "_create_plugin_config") as mock_create_config,
+            patch.object(generator, "_execute_check_with_reporting") as mock_execute,
+        ):
             mock_config_obj = Mock()
             mock_create_config.return_value = mock_config_obj
             expected_result = CheckResult(
@@ -286,10 +284,13 @@ class TestExecuteIndividualCheck:
             captured["timeout"] = check_config_obj.timeout
             return None
 
-        with patch("kuma_scout.cli.generator.setup_default_logging"), patch(
-            "kuma_scout.cli.generator.setup_logging"
-        ), patch("kuma_scout.cli.generator.OutputHandler"), patch.object(
-            generator, "_execute_check_with_reporting", side_effect=fake_execute
+        with (
+            patch("kuma_scout.cli.generator.setup_default_logging"),
+            patch("kuma_scout.cli.generator.setup_logging"),
+            patch("kuma_scout.cli.generator.OutputHandler"),
+            patch.object(
+                generator, "_execute_check_with_reporting", side_effect=fake_execute
+            ),
         ):
             generator._execute_individual_check(
                 plugin_class=plugin_class,
@@ -367,10 +368,10 @@ class TestExecuteCheckWithReporting:
         )
         check_config_obj.uptime_kuma = None
 
-        with patch("kuma_scout.cli.generator.execution_context_manager"), patch(
-            "kuma_scout.cli.generator.SSHRunner"
-        ) as mock_ssh_runner, patch(
-            "kuma_scout.cli.generator.send_push", return_value=True
+        with (
+            patch("kuma_scout.cli.generator.execution_context_manager"),
+            patch("kuma_scout.cli.generator.SSHRunner") as mock_ssh_runner,
+            patch("kuma_scout.cli.generator.send_push", return_value=True),
         ):
             result = generator._execute_check_with_reporting(
                 mock_plugin_class,
@@ -410,10 +411,10 @@ class TestExecuteCheckWithReporting:
         )
         check_config_obj.uptime_kuma = None
 
-        with patch("kuma_scout.cli.generator.execution_context_manager"), patch(
-            "kuma_scout.cli.generator.SSHRunner"
-        ) as mock_ssh_runner, patch(
-            "kuma_scout.cli.generator.send_push", return_value=True
+        with (
+            patch("kuma_scout.cli.generator.execution_context_manager"),
+            patch("kuma_scout.cli.generator.SSHRunner") as mock_ssh_runner,
+            patch("kuma_scout.cli.generator.send_push", return_value=True),
         ):
             result = generator._execute_check_with_reporting(
                 mock_plugin_class,
@@ -452,9 +453,12 @@ class TestExecuteCheckWithReporting:
         )
         check_config_obj.uptime_kuma = None
 
-        with patch("kuma_scout.cli.generator.execution_context_manager"), patch(
-            "kuma_scout.cli.generator.parse_ssh_connection_string",
-            return_value=(None, None, None),
+        with (
+            patch("kuma_scout.cli.generator.execution_context_manager"),
+            patch(
+                "kuma_scout.cli.generator.parse_ssh_connection_string",
+                return_value=(None, None, None),
+            ),
         ):
             result = generator._execute_check_with_reporting(
                 mock_plugin_class,
@@ -990,8 +994,8 @@ class TestProcessResults:
     def test_process_results_no_results_by_tag(self, generator, global_config):
         """Test processing when there are no results by tag."""
         mock_output_handler = Mock()
-        results_by_tag: Dict[str, List[CheckResult]] = {}
-        all_results: List[CheckResult] = [
+        results_by_tag: dict[str, list[CheckResult]] = {}
+        all_results: list[CheckResult] = [
             CheckResult(
                 check_name="nginx-check",
                 status="up",
@@ -1013,8 +1017,8 @@ class TestProcessResults:
     def test_process_results_no_all_results(self, generator, global_config):
         """Test processing when there are no results at all."""
         mock_output_handler = Mock()
-        results_by_tag: Dict[str, List[CheckResult]] = {"web": []}
-        all_results: List[CheckResult] = []
+        results_by_tag: dict[str, list[CheckResult]] = {"web": []}
+        all_results: list[CheckResult] = []
 
         with patch.object(generator, "_send_aggregated_results") as mock_send:
             generator._process_results_and_report(

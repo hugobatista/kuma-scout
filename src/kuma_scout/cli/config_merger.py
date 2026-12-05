@@ -9,8 +9,6 @@ All config merging operations follow this standard pattern:
 3. Defaults apply when nothing else is specified
 """
 
-from typing import Optional
-
 from kuma_scout.plugins.models import (
     DEFAULT_TIMEOUT,
     GlobalConfig,
@@ -25,7 +23,7 @@ class ConfigMerger:
     @staticmethod
     def merge_uptime_kuma_config(
         global_config: GlobalConfig, check_config: dict
-    ) -> Optional[dict]:
+    ) -> dict | None:
         """Merge uptime_kuma config from global and check-level sources.
 
         Supports field-level merging, allowing independent override of 'url' and 'token'.
@@ -72,7 +70,7 @@ class ConfigMerger:
     @staticmethod
     def merge_tag_uptime_kuma_config(
         global_config: GlobalConfig, tag_config: dict
-    ) -> Optional[dict]:
+    ) -> dict | None:
         """Merge uptime_kuma config for tags from tag-level and global sources.
 
         Supports field-level merging, allowing independent override of 'url' and 'token'.
@@ -112,7 +110,7 @@ class ConfigMerger:
     @staticmethod
     def merge_ssh_config(
         global_config: GlobalConfig, check_config: dict
-    ) -> Optional[dict]:
+    ) -> dict | None:
         """Merge SSH config from global and check-level sources.
 
         Args:
@@ -141,7 +139,7 @@ class ConfigMerger:
     @staticmethod
     def merge_heartbeat_uptime_kuma_config(
         global_config: GlobalConfig,
-    ) -> tuple[Optional[str], Optional[str]]:
+    ) -> tuple[str | None, str | None]:
         """Merge heartbeat uptime_kuma config with global uptime_kuma.
 
         Returns merged URL and token for heartbeat initialization.
@@ -161,14 +159,14 @@ class ConfigMerger:
         heartbeat_uptime = heartbeat_config.uptime_kuma
 
         # Determine URL: heartbeat-specific first, then fall back to global
-        url: Optional[str] = None
+        url: str | None = None
         if heartbeat_uptime and heartbeat_uptime.url:
             url = heartbeat_uptime.url
         elif global_uptime and global_uptime.url:
             url = global_uptime.url
 
         # Determine token: heartbeat-specific only (required field)
-        token: Optional[str] = heartbeat_uptime.token if heartbeat_uptime else None
+        token: str | None = heartbeat_uptime.token if heartbeat_uptime else None
 
         return url, token
 
@@ -198,7 +196,7 @@ class ConfigMerger:
         global_config: GlobalConfig,
         quiet: bool,
         verbose: bool,
-        log_level: Optional[str],
+        log_level: str | None,
     ) -> None:
         """Apply quiet and verbose flags to global configuration.
 
@@ -222,12 +220,12 @@ class ConfigMerger:
     @staticmethod
     def apply_cli_to_global_config(
         global_config: GlobalConfig,
-        uptime_kuma_url: Optional[str],
-        token: Optional[str],
-        heartbeat_token: Optional[str],
-        timeout: Optional[int],
-        log_file: Optional[str],
-        log_level: Optional[str],
+        uptime_kuma_url: str | None,
+        token: str | None,
+        heartbeat_token: str | None,
+        timeout: int | None,
+        log_file: str | None,
+        log_level: str | None,
         quiet: bool = False,
         verbose: bool = False,
     ) -> None:
@@ -293,8 +291,8 @@ class ConfigMerger:
 
     @staticmethod
     def _cli_ssh_config(
-        global_config: GlobalConfig, ssh: Optional[str]
-    ) -> Optional[SSHConfig]:
+        global_config: GlobalConfig, ssh: str | None
+    ) -> SSHConfig | None:
         """Resolve the CLI-derived global SSH config, if a CLI SSH host was given.
 
         Args:
@@ -319,10 +317,10 @@ class ConfigMerger:
     def apply_cli_to_checks(
         checks: list,
         global_config: GlobalConfig,
-        uptime_kuma_url: Optional[str],
-        token: Optional[str],
-        timeout: Optional[int],
-        ssh: Optional[str],
+        uptime_kuma_url: str | None,
+        token: str | None,
+        timeout: int | None,
+        ssh: str | None,
     ) -> None:
         """Enforce CLI values as highest priority over per-check and per-tag config.
 
@@ -370,8 +368,8 @@ class ConfigMerger:
     @staticmethod
     def _apply_cli_uptime_to_tags(
         global_config: GlobalConfig,
-        uptime_kuma_url: Optional[str],
-        token: Optional[str],
+        uptime_kuma_url: str | None,
+        token: str | None,
     ) -> None:
         """Enforce CLI uptime_kuma url/token over tag aggregation config."""
         if not uptime_kuma_url or not global_config.tags:
@@ -387,10 +385,10 @@ class ConfigMerger:
     def apply_cli_ssh_config(
         global_config: GlobalConfig,
         host: str,
-        user: Optional[str],
-        port: Optional[int],
-        key_file: Optional[str],
-        password: Optional[str],
+        user: str | None,
+        port: int | None,
+        key_file: str | None,
+        password: str | None,
         strict_host_key_checking: bool,
     ) -> None:
         """Apply parsed SSH CLI arguments to global configuration.

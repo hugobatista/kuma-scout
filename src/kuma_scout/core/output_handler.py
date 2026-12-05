@@ -6,7 +6,6 @@ Automatically enriches logs with execution context when available.
 """
 
 import json
-from typing import Optional
 
 from rich.console import Console
 from rich.table import Table
@@ -22,7 +21,7 @@ class OutputHandler:
     when available via get_execution_context().
     """
 
-    def __init__(self, console: Optional[Console] = None, quiet: bool = False):
+    def __init__(self, console: Console | None = None, quiet: bool = False):
         self.logger = get_logger()
         self.console = console
         self.quiet = quiet
@@ -43,7 +42,7 @@ class OutputHandler:
             return f"[{context.plugin_type}:{context.check_name}] {message}"
         return message
 
-    def _get_full_context_details(self) -> Optional[str]:
+    def _get_full_context_details(self) -> str | None:
         """Get full execution context details for troubleshooting.
 
         Returns:

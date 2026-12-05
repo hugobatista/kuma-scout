@@ -7,7 +7,7 @@ name = "kuma-scout"
 version = "0.2.2"
 description = "Uptime Kuma monitoring agent for internal server monitoring. Execute custom checks, scan ports, monitor backups and storage—then report to Uptime Kuma via push API."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = "MIT"
 authors = [
     { name = "Hugo Batista <code at hugobatista.com>" }
@@ -87,7 +87,7 @@ include = [
 
 [tool.ruff]
 line-length = 88
-target-version = "py37"
+# target-version is omitted: Ruff infers it from requires-python.
 exclude = [
     ".git",
     ".hg",
@@ -121,7 +121,7 @@ known-first-party = ["kuma_scout"]
 quote-style = "double"
 
 [tool.mypy]
-python_version = "3.11"
+# python_version is omitted: mypy uses the interpreter selected by .python-version.
 incremental = false
 check_untyped_defs = true
 warn_unused_ignores = true

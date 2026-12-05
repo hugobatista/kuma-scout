@@ -2,7 +2,8 @@
 
 import inspect
 import os
-from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Tuple
+from collections.abc import Callable
+from typing import TYPE_CHECKING, Any
 
 import typer
 from rich.console import Console
@@ -30,7 +31,7 @@ class CLIGenerator:
 
     def _compute_aggregated_result(
         self, results: list, tag_name: str
-    ) -> Tuple[str, str, int]:
+    ) -> tuple[str, str, int]:
         """
         Compute aggregated result for a tag.
 
@@ -70,15 +71,15 @@ class CLIGenerator:
         self,
         config: str,
         ignore_file_permissions: bool,
-        uptime_kuma_url: Optional[str],
-        token: Optional[str],
-        heartbeat_token: Optional[str],
-        timeout: Optional[int],
-        log_file: Optional[str],
-        log_level: Optional[str],
-        ssh: Optional[str],
-        ssh_key_file: Optional[str],
-        ssh_password: Optional[str],
+        uptime_kuma_url: str | None,
+        token: str | None,
+        heartbeat_token: str | None,
+        timeout: int | None,
+        log_file: str | None,
+        log_level: str | None,
+        ssh: str | None,
+        ssh_key_file: str | None,
+        ssh_password: str | None,
         ssh_strict_host_key_checking: bool,
         ssh_no_strict_host_key_checking: bool,
         quiet: bool = False,
@@ -152,10 +153,10 @@ class CLIGenerator:
         output_handler,
         filtered_checks: list,
         config: str,
-        tag: Optional[List[str]],
-        name: Optional[List[str]],
-        plugin_type: Optional[List[str]],
-        exclude: Optional[List[str]],
+        tag: list[str] | None,
+        name: list[str] | None,
+        plugin_type: list[str] | None,
+        exclude: list[str] | None,
     ) -> None:
         """Handle dry run mode - show what would be executed."""
         output_handler.info(f"Configuration: {config}", echo=True)
@@ -286,7 +287,7 @@ class CLIGenerator:
     def _send_aggregated_results(
         self,
         results_by_tag: dict[str, list],
-        requested_tags: Optional[List[str]],
+        requested_tags: list[str] | None,
         global_config: GlobalConfig,
         output_handler,
     ) -> None:
@@ -382,12 +383,12 @@ class CLIGenerator:
     def _apply_command_line_overrides(
         self,
         global_config: GlobalConfig,
-        uptime_kuma_url: Optional[str],
-        token: Optional[str],
-        heartbeat_token: Optional[str],
-        timeout: Optional[int],
-        log_file: Optional[str],
-        log_level: Optional[str],
+        uptime_kuma_url: str | None,
+        token: str | None,
+        heartbeat_token: str | None,
+        timeout: int | None,
+        log_file: str | None,
+        log_level: str | None,
         quiet: bool = False,
         verbose: bool = False,
     ) -> None:
@@ -415,9 +416,9 @@ class CLIGenerator:
     def _setup_ssh_config(
         self,
         global_config: GlobalConfig,
-        ssh: Optional[str],
-        ssh_key_file: Optional[str],
-        ssh_password: Optional[str],
+        ssh: str | None,
+        ssh_key_file: str | None,
+        ssh_password: str | None,
         ssh_strict_host_key_checking: bool,
         ssh_no_strict_host_key_checking: bool,
         output_handler: OutputHandler,
@@ -512,7 +513,7 @@ class CLIGenerator:
         check_config_obj,
         global_config: GlobalConfig,
         output_handler,
-    ) -> Optional[CheckResult]:
+    ) -> CheckResult | None:
         """Execute a check and handle SSH setup and Uptime Kuma reporting.
 
         Sets execution context for structured error logging throughout the
@@ -628,7 +629,7 @@ class CLIGenerator:
         global_config: GlobalConfig,
         plugins: dict,
         output_handler,
-    ) -> Optional[CheckResult]:
+    ) -> CheckResult | None:
         """Execute a single check and handle reporting.
 
         Returns:
@@ -660,18 +661,18 @@ class CLIGenerator:
         def run_command(
             # Command-specific options
             config: str = typer.Argument(..., help="Path to config file"),
-            tag: Optional[List[str]] = typer.Option(
+            tag: list[str] | None = typer.Option(
                 None, "--tag", help="Filter by tag (can be used multiple times)"
             ),
-            name: Optional[List[str]] = typer.Option(
+            name: list[str] | None = typer.Option(
                 None, "--name", help="Filter by check name (can be used multiple times)"
             ),
-            plugin_type: Optional[List[str]] = typer.Option(
+            plugin_type: list[str] | None = typer.Option(
                 None,
                 "--type",
                 help="Filter by plugin type (can be used multiple times)",
             ),
-            exclude: Optional[List[str]] = typer.Option(
+            exclude: list[str] | None = typer.Option(
                 None,
                 "--exclude",
                 help="Exclude checks by name (can be used multiple times)",
@@ -685,31 +686,31 @@ class CLIGenerator:
                 help="Ignore file permission checks on config file",
             ),
             # Global options
-            uptime_kuma_url: Optional[str] = typer.Option(
+            uptime_kuma_url: str | None = typer.Option(
                 None,
                 "--uptime-kuma-url",
                 help="Uptime Kuma push API URL (overrides config)",
             ),
-            token: Optional[str] = typer.Option(
+            token: str | None = typer.Option(
                 None, "--token", help="Uptime Kuma push token (overrides config)"
             ),
-            heartbeat_token: Optional[str] = typer.Option(
+            heartbeat_token: str | None = typer.Option(
                 None,
                 "--heartbeat-token",
                 help="Uptime Kuma token for heartbeat (overrides config) ",
             ),
-            timeout: Optional[int] = typer.Option(
+            timeout: int | None = typer.Option(
                 None, "--timeout", help="Global timeout for checks (seconds)"
             ),
-            ssh: Optional[str] = typer.Option(
+            ssh: str | None = typer.Option(
                 None, "--ssh", help="SSH host (user@host or host) (overrides config)"
             ),
-            ssh_key_file: Optional[str] = typer.Option(
+            ssh_key_file: str | None = typer.Option(
                 None,
                 "--ssh-key-file",
                 help="SSH private key file path (overrides config)",
             ),
-            ssh_password: Optional[str] = typer.Option(
+            ssh_password: str | None = typer.Option(
                 None, "--ssh-password", help="SSH password (overrides config)"
             ),
             ssh_strict_host_key_checking: bool = typer.Option(
@@ -722,12 +723,12 @@ class CLIGenerator:
                 "--ssh-no-strict-host-key-checking",
                 help="Disable strict SSH host key checking (overrides config)",
             ),
-            log_level: Optional[str] = typer.Option(
+            log_level: str | None = typer.Option(
                 None,
                 "--log-level",
                 help="Log level (DEBUG, INFO, WARNING, ERROR) (overrides config)",
             ),
-            log_file: Optional[str] = typer.Option(
+            log_file: str | None = typer.Option(
                 None, "--log-file", help="Log file path (overrides config)"
             ),
             quiet: bool = typer.Option(
@@ -815,13 +816,13 @@ class CLIGenerator:
 
         def list_checks_command(
             config: str = typer.Argument(..., help="Config file path"),
-            tag: Optional[List[str]] = typer.Option(
+            tag: list[str] | None = typer.Option(
                 None, "--tag", help="Filter by tag (can be used multiple times)"
             ),
-            name: Optional[List[str]] = typer.Option(
+            name: list[str] | None = typer.Option(
                 None, "--name", help="Filter by check name (can be used multiple times)"
             ),
-            plugin_type: Optional[List[str]] = typer.Option(
+            plugin_type: list[str] | None = typer.Option(
                 None,
                 "--type",
                 help="Filter by plugin type (can be used multiple times)",
@@ -854,7 +855,7 @@ class CLIGenerator:
 
         return list_checks_command
 
-    def generate_check_commands(self) -> List[Tuple[str, Callable]]:
+    def generate_check_commands(self) -> list[tuple[str, Callable]]:
         """Generate individual 'check <type>' subcommands for each plugin."""
         commands = []
         plugins = get_all_plugins()
@@ -877,25 +878,25 @@ class CLIGenerator:
             token: str = typer.Option(
                 ..., "--token", help="Uptime Kuma push token [required]"
             ),
-            heartbeat_token: Optional[str] = typer.Option(
+            heartbeat_token: str | None = typer.Option(
                 None,
                 "--heartbeat-token",
                 help="Uptime Kuma token for heartbeat (heartbeat disabled if not provided)",
             ),
-            timeout: Optional[int] = typer.Option(
+            timeout: int | None = typer.Option(
                 None, "--timeout", help="Global timeout for checks (seconds)"
             ),
-            ssh: Optional[str] = typer.Option(
+            ssh: str | None = typer.Option(
                 None,
                 "--ssh",
                 help="SSH host (user@host or host) (e.g. user@remotehost or remotehost or user@remotehost:2222)",
             ),
-            ssh_key_file: Optional[str] = typer.Option(
+            ssh_key_file: str | None = typer.Option(
                 None,
                 "--ssh-key-file",
                 help="SSH private key file path (e.g. ~/.ssh/key.pem)",
             ),
-            ssh_password: Optional[str] = typer.Option(
+            ssh_password: str | None = typer.Option(
                 None,
                 "--ssh-password",
                 help="SSH password (not recommended, use SSH key if possible)",
@@ -910,12 +911,12 @@ class CLIGenerator:
                 "--ssh-no-strict-host-key-checking",
                 help="Disables strict SSH host key checking",
             ),
-            log_level: Optional[str] = typer.Option(
+            log_level: str | None = typer.Option(
                 None,
                 "--log-level",
                 help="Log level (DEBUG, INFO, WARNING, ERROR)",
             ),
-            log_file: Optional[str] = typer.Option(
+            log_file: str | None = typer.Option(
                 "/var/log/kuma-scout/kuma-scout.log", "--log-file", help="Log file path"
             ),
             quiet: bool = typer.Option(
@@ -926,15 +927,15 @@ class CLIGenerator:
                 "--verbose",
                 help="Enable verbose logging to console (DEBUG level)",
             ),
-            name: Optional[str] = typer.Option(
+            name: str | None = typer.Option(
                 None, "--name", help="Check name (default: cli-check-<timestamp>)"
             ),
-            retry_attempts: Optional[int] = typer.Option(
+            retry_attempts: int | None = typer.Option(
                 0,
                 "--retry-attempts",
                 help="Number of retry attempts on failure (0 = no retry)",
             ),
-            retry_delay_seconds: Optional[int] = typer.Option(
+            retry_delay_seconds: int | None = typer.Option(
                 5,
                 "--retry-delay-seconds",
                 help="Delay between retry attempts in seconds",
@@ -975,23 +976,23 @@ class CLIGenerator:
     def _execute_individual_check(
         self,
         plugin_class,
-        name: Optional[str],
-        log_level: Optional[str],
-        log_file: Optional[str],
-        uptime_kuma_url: Optional[str],
-        token: Optional[str],
-        heartbeat_token: Optional[str],
-        timeout: Optional[int],
-        ssh: Optional[str],
-        ssh_key_file: Optional[str],
-        ssh_password: Optional[str],
+        name: str | None,
+        log_level: str | None,
+        log_file: str | None,
+        uptime_kuma_url: str | None,
+        token: str | None,
+        heartbeat_token: str | None,
+        timeout: int | None,
+        ssh: str | None,
+        ssh_key_file: str | None,
+        ssh_password: str | None,
         ssh_strict_host_key_checking: bool,
         ssh_no_strict_host_key_checking: bool,
-        retry_attempts: Optional[int],
-        retry_delay_seconds: Optional[int],
+        retry_attempts: int | None,
+        retry_delay_seconds: int | None,
         quiet: bool = False,
         verbose: bool = False,
-        kwargs: Optional[Dict[str, Any]] = None,
+        kwargs: dict[str, Any] | None = None,
     ) -> None:
         """Execute a single check with the provided parameters."""
         if kwargs is None:
@@ -1098,8 +1099,8 @@ class CLIGenerator:
     def _build_check_config_data(
         self,
         name: str,
-        retry_attempts: Optional[int],
-        retry_delay_seconds: Optional[int],
+        retry_attempts: int | None,
+        retry_delay_seconds: int | None,
         kwargs: dict,
     ) -> dict:
         """Build configuration data dictionary from command arguments."""
@@ -1201,7 +1202,7 @@ class CLIGenerator:
                         default=typer.Argument(
                             None, help=f"{field_info.description} (optional)"
                         ),
-                        annotation=Optional[str],
+                        annotation=str | None,
                     )
                     optional_params.append(param)
                 continue
@@ -1245,14 +1246,13 @@ class CLIGenerator:
 
         if hasattr(field_type, "__origin__") and field_type.__origin__ is list:
             # List types - use List[str] with multiple values
-            from typing import List
 
             if is_required:
                 return inspect.Parameter(
                     field_name,
                     inspect.Parameter.POSITIONAL_OR_KEYWORD,
                     default=typer.Argument(..., help=field_info.description),
-                    annotation=List[str],
+                    annotation=list[str],
                 )
             else:
                 return inspect.Parameter(
@@ -1263,7 +1263,7 @@ class CLIGenerator:
                         f"--{field_name.replace('_', '-')}",
                         help=field_info.description,
                     ),
-                    annotation=List[str],
+                    annotation=list[str],
                 )
         elif field_type is str:
             if is_required:
@@ -1347,10 +1347,10 @@ class CLIGenerator:
         self,
         output_handler,
         global_config: GlobalConfig,
-        tags: Optional[List[str]] = None,
-        names: Optional[List[str]] = None,
-        types: Optional[List[str]] = None,
-        excludes: Optional[List[str]] = None,
+        tags: list[str] | None = None,
+        names: list[str] | None = None,
+        types: list[str] | None = None,
+        excludes: list[str] | None = None,
     ) -> None:
         """Log configuration summary for debugging."""
         output_handler.info("Configuration loaded:", echo=True)
@@ -1401,12 +1401,12 @@ class CLIGenerator:
 
     def _filter_checks(
         self,
-        checks: List[tuple[str, dict]],
-        tags: Optional[List[str]],
-        names: Optional[List[str]],
-        types: Optional[List[str]],
-        excludes: Optional[List[str]],
-    ) -> List[tuple[str, dict]]:
+        checks: list[tuple[str, dict]],
+        tags: list[str] | None,
+        names: list[str] | None,
+        types: list[str] | None,
+        excludes: list[str] | None,
+    ) -> list[tuple[str, dict]]:
         """Filter checks based on various criteria."""
         filtered = []
 

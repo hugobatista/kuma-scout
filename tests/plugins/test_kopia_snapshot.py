@@ -1,7 +1,7 @@
 """Tests for kopia_snapshot plugin."""
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 from unittest.mock import patch
 
@@ -45,9 +45,7 @@ class TestKopiaSnapshotExecution:
         """Test successful check with recent snapshot."""
         # Use a time 1 hour ago to ensure it's within 24h max_age
         recent_time = (
-            (datetime.now(timezone.utc) - timedelta(hours=1))
-            .isoformat()
-            .replace("+00:00", "Z")
+            (datetime.now(UTC) - timedelta(hours=1)).isoformat().replace("+00:00", "Z")
         )
         mock_output: list[dict[str, Any]] = [
             {

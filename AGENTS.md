@@ -1,6 +1,6 @@
 # Kuma-Scout — Agent Instructions
 
-Python 3.10+ CLI monitoring agent for Uptime Kuma. Plugin-based, with auto-generated Typer CLI from Pydantic models.
+Python 3.12+ CLI monitoring agent for Uptime Kuma. Plugin-based, with auto-generated Typer CLI from Pydantic models.
 
 ## Dev commands
 

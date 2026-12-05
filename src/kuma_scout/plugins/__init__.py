@@ -8,18 +8,17 @@ Each plugin is a single file that combines configuration, CLI generation, and ex
 import importlib
 from functools import lru_cache
 from pathlib import Path
-from typing import Dict, Type
 
 from kuma_scout.core.logger import get_logger
 
 from .base import Plugin
 
 # Global registry of discovered plugins
-_PLUGIN_REGISTRY: Dict[str, Type[Plugin]] = {}
+_PLUGIN_REGISTRY: dict[str, type[Plugin]] = {}
 
 
 @lru_cache(maxsize=1)
-def discover_plugins() -> Dict[str, Type[Plugin]]:
+def discover_plugins() -> dict[str, type[Plugin]]:
     """
     Automatically discover and register all plugins in this package.
 
@@ -66,7 +65,7 @@ def discover_plugins() -> Dict[str, Type[Plugin]]:
     return _PLUGIN_REGISTRY
 
 
-def get_all_plugins() -> Dict[str, Type[Plugin]]:
+def get_all_plugins() -> dict[str, type[Plugin]]:
     """
     Get all discovered plugins.
 

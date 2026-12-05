@@ -1,7 +1,7 @@
 """Shared data models for scout checks."""
 
 from dataclasses import dataclass, field
-from typing import Any, Dict
+from typing import Any
 
 
 @dataclass
@@ -22,7 +22,7 @@ class CheckResult:
     status: str
     message: str
     duration_seconds: float = 0.0
-    details: Dict[str, Any] = field(default_factory=dict)
+    details: dict[str, Any] = field(default_factory=dict)
     tags: list[str] = field(default_factory=list)
     plugin_type: str = ""
 

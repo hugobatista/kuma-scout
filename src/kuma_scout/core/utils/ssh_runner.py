@@ -2,7 +2,6 @@
 
 import shlex
 import subprocess
-from typing import List, Optional, Tuple
 
 from kuma_scout.core.logger import log_security_event
 
@@ -31,10 +30,10 @@ class SSHRunner:
     def __init__(
         self,
         host: str,
-        user: Optional[str] = None,
+        user: str | None = None,
         port: int = 22,
-        key_file: Optional[str] = None,
-        password: Optional[str] = None,
+        key_file: str | None = None,
+        password: str | None = None,
         timeout: int = 30,
         strict_host_key_checking: bool = True,
     ):
@@ -65,7 +64,7 @@ class SSHRunner:
                 level="warning",
             )
 
-    def build_ssh_command(self, remote_cmd: List[str]) -> List[str]:
+    def build_ssh_command(self, remote_cmd: list[str]) -> list[str]:
         """Build the SSH command with options.
 
         Args:
@@ -141,8 +140,8 @@ class SSHRunner:
             )
 
     def run(
-        self, cmd: List[str], timeout: Optional[int] = None
-    ) -> Tuple[bool, str, str, int]:
+        self, cmd: list[str], timeout: int | None = None
+    ) -> tuple[bool, str, str, int]:
         """Run command via SSH.
 
         Args:
@@ -203,7 +202,7 @@ class SSHRunner:
 
 def parse_ssh_connection_string(
     conn_str: str,
-) -> Tuple[Optional[str], Optional[str], Optional[int]]:
+) -> tuple[str | None, str | None, int | None]:
     """Parse various SSH connection string formats.
 
     Supported formats:

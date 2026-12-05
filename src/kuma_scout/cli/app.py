@@ -1,7 +1,6 @@
 """Typer CLI application for kuma scout."""
 
 from importlib.metadata import PackageNotFoundError, version
-from typing import Optional
 
 import typer
 
@@ -27,7 +26,7 @@ app = typer.Typer(
 @app.callback(invoke_without_command=True)
 def main(
     ctx: typer.Context,
-    version_flag: Optional[bool] = typer.Option(
+    version_flag: bool | None = typer.Option(
         None,
         "--version",
         callback=version_callback,

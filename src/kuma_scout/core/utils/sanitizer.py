@@ -2,7 +2,6 @@
 
 import re
 import sys
-from typing import Optional
 
 
 class DataSanitizer:
@@ -186,7 +185,7 @@ class DataSanitizer:
     @classmethod
     def sanitize(
         cls,
-        text: Optional[str],
+        text: str | None,
         sanitize_passwords: bool = True,
         sanitize_emails: bool = True,
         sanitize_cards: bool = True,
@@ -248,7 +247,7 @@ class DataSanitizer:
     @classmethod
     def sanitize_output(
         cls,
-        text: Optional[str],
+        text: str | None,
         mask_sensitive: bool = True,
     ) -> str:
         """Sanitize command output for safe logging/transmission.
@@ -268,7 +267,7 @@ class DataSanitizer:
         return cls.sanitize(text)
 
     @classmethod
-    def sanitize_error_message(cls, error: Optional[Exception]) -> str:
+    def sanitize_error_message(cls, error: Exception | None) -> str:
         """Sanitize error message to prevent credential leakage.
 
         Some operations (like database commands) might include connection

@@ -93,8 +93,9 @@ class TestPluginBase:
 
     def test_plugin_initialization_success(self, global_config, mock_output_handler):
         """Test successful plugin initialization."""
-        with patch.object(MockPlugin, "_initialize_heartbeat"), patch.object(
-            MockPlugin, "_initialize_ssh"
+        with (
+            patch.object(MockPlugin, "_initialize_heartbeat"),
+            patch.object(MockPlugin, "_initialize_ssh"),
         ):
             plugin = MockPlugin(global_config, output_handler=mock_output_handler)
 

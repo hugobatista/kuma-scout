@@ -9,7 +9,6 @@ import subprocess
 import time
 from abc import ABC, abstractmethod
 from functools import wraps
-from typing import Optional, Type
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -95,10 +94,10 @@ class CheckConfig(BaseModel):
     retry: RetryConfig = Field(
         default_factory=RetryConfig, description="Retry configuration"
     )
-    uptime_kuma: Optional[UptimeKumaConfig] = Field(
+    uptime_kuma: UptimeKumaConfig | None = Field(
         default=None, description="Override global Uptime Kuma settings"
     )
-    ssh: Optional[SSHConfig] = Field(
+    ssh: SSHConfig | None = Field(
         default=None, description="Override global SSH settings"
     )
     tags: list[str] = Field(default_factory=list, description="Tags for filtering")
@@ -118,20 +117,20 @@ class Plugin(ABC):
     # Required class attributes - must be set by subclasses
     name: str  # Plugin type identifier (e.g., "cmdcheck")
     description: str  # Help text for CLI
-    config_class: Type[CheckConfig]  # Pydantic model for this plugin
+    config_class: type[CheckConfig]  # Pydantic model for this plugin
 
     def __init__(
         self,
         global_config: GlobalConfig,
-        ssh_runner: Optional[SSHRunner] = None,
-        output_handler: Optional[OutputHandler] = None,
+        ssh_runner: SSHRunner | None = None,
+        output_handler: OutputHandler | None = None,
     ):
         self.global_config = global_config
         self.ssh_runner = ssh_runner
         self.output_handler = output_handler or OutputHandler()
 
         # Initialize heartbeat and SSH
-        self.heartbeat: Optional[HeartbeatService] = None
+        self.heartbeat: HeartbeatService | None = None
         self._initialize_heartbeat()
         self._initialize_ssh()
 
@@ -346,7 +345,7 @@ class Plugin(ABC):
     def run_command(
         self,
         cmd: list[str],
-        timeout: Optional[int] = None,
+        timeout: int | None = None,
     ) -> tuple[bool, str, str, int]:
         """
         Execute a command locally or via SSH.

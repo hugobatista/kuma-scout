@@ -7,7 +7,7 @@ Pydantic models, and parsing check configurations.
 
 import os
 from pathlib import Path
-from typing import Any, List, Tuple
+from typing import Any
 
 import yaml
 
@@ -18,7 +18,7 @@ from kuma_scout.plugins.models import GlobalConfig
 
 def load_config(
     config_path: str, ignore_file_permissions: bool = False
-) -> Tuple[GlobalConfig, List[Tuple[str, dict]]]:
+) -> tuple[GlobalConfig, list[tuple[str, dict]]]:
     """
     Load and validate configuration from YAML file.
 
@@ -116,7 +116,7 @@ def _parse_global_config(raw_config: dict) -> GlobalConfig:
         raise ValueError(f"Invalid global configuration: {e}") from e
 
 
-def _parse_checks(raw_config: dict) -> List[Tuple[str, dict]]:
+def _parse_checks(raw_config: dict) -> list[tuple[str, dict]]:
     """Parse and validate checks configuration."""
     checks = []
     raw_checks = raw_config.get("checks", [])

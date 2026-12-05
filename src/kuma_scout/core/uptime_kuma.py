@@ -2,7 +2,6 @@
 
 import urllib.parse
 import urllib.request
-from typing import Optional
 
 from kuma_scout.core.logger import log_security_event
 from kuma_scout.core.output_handler import OutputHandler
@@ -17,14 +16,14 @@ def url_encode(msg: str) -> str:
 
 
 def send_push(
-    uptime_kuma_url: Optional[str],
-    push_token: Optional[str],
+    uptime_kuma_url: str | None,
+    push_token: str | None,
     message: str,
     command: str,
     status: str = "up",
     timeout: int = PUSH_TIMEOUT_HEARTBEAT,
-    ping_ms: Optional[int] = None,
-    output_handler: Optional[OutputHandler] = None,
+    ping_ms: int | None = None,
+    output_handler: OutputHandler | None = None,
 ) -> bool:
     """Send a generic push notification to Uptime Kuma.
 

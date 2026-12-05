@@ -4,8 +4,6 @@ ZFS pool plugin for Kuma-Scout.
 Checks ZFS pool health status and free space percentage.
 """
 
-from typing import Optional, Tuple
-
 from pydantic import Field
 
 from kuma_scout.core.models import CheckResult
@@ -117,8 +115,8 @@ class ZfsPoolPlugin(Plugin):
             )
 
     def _get_pool_status(
-        self, pool_name: str, timeout: Optional[int] = None
-    ) -> Tuple[Optional[str], Optional[float]]:
+        self, pool_name: str, timeout: int | None = None
+    ) -> tuple[str | None, float | None]:
         """Get ZFS pool health and free space percentage."""
         cmd = [
             "zpool",
