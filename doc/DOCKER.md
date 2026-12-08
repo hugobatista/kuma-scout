@@ -281,7 +281,7 @@ docker run ... -v ~/.ssh/id_rsa:/root/.ssh/id_rsa:ro ...
 
 The provided [Dockerfile](../Dockerfile) includes:
 
-- **Base Image**: `python:3.12-slim` - Minimal Python image
+- **Base Image**: the Python version from `.python-version` (see [../Dockerfile](../Dockerfile))
 - **Security**: Runs as non-root user `app`
 - **Requirements**: Pre-installs `nmap` for port scanning
 - **Volumes**: `/var/log/kuma-scout` and `/data`
